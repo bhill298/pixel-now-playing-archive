@@ -580,7 +580,7 @@ public final class MainActivity extends Activity {
         content.addView(settingButton("Export combined history", "Save all imported records as JSON", view -> pickExport()));
         content.addView(settingButton("Clear history", database.count() + " saved songs", view -> confirmClear()));
         TextView privacy = bodyText(
-                "Songs with the same time, title and artist are merged. " +
+                "Entries with the same timestamp, title and artist are merged. " +
                 "An unfinished export may contain only part of your history.");
         privacy.setPadding(dp(12), dp(40), dp(12), 0);
         content.addView(privacy);

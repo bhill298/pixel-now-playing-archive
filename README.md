@@ -16,7 +16,7 @@ Connect the destination phone, then run these commands from the repo root.
 .\install.ps1 -SkipJsonCopy
 ```
 
-If several phones are connected, use `-Serial` with the ID of the phone you want to install on. You can also install `releases\NowPlayingArchive-Release.apk` manually.
+If several phones are connected, run `adb devices` and pass the destination phone’s ADB serial to `-Serial`. You can also install `releases\NowPlayingArchive-Release.apk` manually.
 
 ## Export history from a Pixel
 
@@ -30,7 +30,7 @@ Leave the phone unlocked and untouched during the export. The script keeps the s
 
 The exporter saves progress after every page. **Wait for “Reached the bottom” before treating the export as complete.** An interrupted run or a run stopped by `-MaxScrolls` can leave a usable but partial JSON file with `"complete": false`. Review any warnings at the end of the run.
 
-Without `-Output`, files go in `archive/` with a timestamp. The JSON includes the source phone's serial number and model as well as the songs and timestamps. Keep it private. The CSV beside it is for spreadsheets. The app imports JSON only.
+Without `-Output`, files go in `archive/` with a timestamp. The JSON includes the source phone’s ADB serial and model as well as the songs and timestamps. Keep it private. The CSV beside it is for spreadsheets. The app imports JSON only.
 
 To use Python directly, run
 
