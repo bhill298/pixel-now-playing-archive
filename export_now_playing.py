@@ -406,7 +406,7 @@ def export_history(
                 print(f"WARNING: {warning}", flush=True)
             return 0
         if page_number >= max_scrolls:
-            print("Stopped at --max-scrolls; checkpoint is incomplete.", flush=True)
+            print("Stopped at --max-scrolls. The saved file contains only part of the history. Run again with a higher limit for a full export.", flush=True)
             return 2
 
         adb(
@@ -501,7 +501,7 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except KeyboardInterrupt:
-        print("\nInterrupted. The latest checkpoint remains on disk.", file=sys.stderr)
+        print("\nExport interrupted. Any file saved by this run may be incomplete.", file=sys.stderr)
         raise SystemExit(130)
     except (RuntimeError, subprocess.TimeoutExpired, ET.ParseError) as error:
         print(f"ERROR: {error}", file=sys.stderr)

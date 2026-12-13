@@ -50,8 +50,13 @@ if (-not $SkipJsonCopy) {
         & $adb -s $Serial shell mkdir -p /sdcard/Download/NowPlayingArchive
         & $adb -s $Serial push $Json /sdcard/Download/NowPlayingArchive/
         if ($LASTEXITCODE -ne 0) { throw "ADB push exited with $LASTEXITCODE" }
+        Write-Host "Copied $(Split-Path -Leaf $Json) to Download/NowPlayingArchive. Choose Import history in the app settings to merge it."
     }
 }
 
 & $adb -s $Serial shell monkey -p com.brennan.nowplayingarchive -c android.intent.category.LAUNCHER 1 | Out-Host
-Write-Host 'Installed and launched Now Playing Archive.'
+if ($LASTEXITCODE -eq 0) {
+    Write-Host 'Now Playing Archive installed. Launch requested.'
+} else {
+    Write-Warning 'Now Playing Archive installed. Open it manually on the phone.'
+}

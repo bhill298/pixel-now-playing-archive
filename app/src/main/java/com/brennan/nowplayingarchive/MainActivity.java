@@ -211,7 +211,7 @@ public final class MainActivity extends Activity {
         if (songs.isEmpty()) {
             TextView empty = bodyText(favorites
                     ? "Songs you favorite will appear here"
-                    : "Import a Now Playing export to begin");
+                    : "Open Settings and choose Import history to add songs.");
             empty.setGravity(Gravity.CENTER);
             content.addView(empty, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -379,7 +379,7 @@ public final class MainActivity extends Activity {
                 startActivity(Intent.createChooser(share, "Share song"));
             } else if (action.equals("Remove from history")) {
                 new AlertDialog.Builder(this)
-                        .setMessage("Remove this song from the archive?")
+                        .setMessage("Remove this entry from the archive? Your Pixel’s history will stay intact.")
                         .setNegativeButton("Cancel", null)
                         .setPositiveButton("Remove", (dialog, which) -> {
                             database.delete(song.id);
@@ -576,12 +576,12 @@ public final class MainActivity extends Activity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(24), dp(28), dp(24), dp(24));
-        content.addView(settingButton("Import history", "Merge a JSON export into this archive", view -> pickImport()));
+        content.addView(settingButton("Import history", "Merge songs from a Now Playing JSON file", view -> pickImport()));
         content.addView(settingButton("Export combined history", "Save all imported records as JSON", view -> pickExport()));
         content.addView(settingButton("Clear history", database.count() + " saved songs", view -> confirmClear()));
         TextView privacy = bodyText(
-                "Your archive stays on this device. Imports are merged by timestamp, title, and artist. " +
-                "No music data is sent over the network.");
+                "Songs with the same time, title and artist are merged. " +
+                "An unfinished export may contain only part of your history.");
         privacy.setPadding(dp(12), dp(40), dp(12), 0);
         content.addView(privacy);
         page.addView(content, new LinearLayout.LayoutParams(
@@ -641,7 +641,7 @@ public final class MainActivity extends Activity {
                     }
                     runOnUiThread(() -> {
                         progress.dismiss();
-                        Toast.makeText(this, "Imported " + added + " new songs",
+                        Toast.makeText(this, added == 0 ? "No new songs to add" : added == 1 ? "Added 1 song" : "Added " + added + " songs",
                                 Toast.LENGTH_LONG).show();
                         showHistory(false);
                     });
@@ -684,8 +684,8 @@ public final class MainActivity extends Activity {
 
     private void confirmClear() {
         new AlertDialog.Builder(this)
-                .setTitle("Clear history?")
-                .setMessage("This removes every imported song from this app.")
+                .setTitle("Clear archive?")
+                .setMessage("Delete all songs and favorites from this archive? Your Pixel’s Now Playing history and exported files will stay intact.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Clear", (dialog, which) -> {
                     database.clear();
